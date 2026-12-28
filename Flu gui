@@ -425,7 +425,7 @@ local titleBar = Instance.new("TextLabel")
 titleBar.Size = UDim2.new(1, 0, 0, 30)
 titleBar.BackgroundColor3 = BG2
 titleBar.BorderSizePixel = 0
-titleBar.Text = "  Universal Suite   [RightShift]"
+titleBar.Text = "  Universal Suite  (RShift)"
 titleBar.TextColor3 = TEXT
 titleBar.TextXAlignment = Enum.TextXAlignment.Left
 titleBar.Font = Enum.Font.GothamBold
@@ -446,6 +446,32 @@ local layout = Instance.new("UIListLayout", list)
 layout.Padding = UDim.new(0, 4)
 layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 Instance.new("UIPadding", list).PaddingTop = UDim.new(0, 2)
+
+-- Minimize button: collapses the menu to its title bar
+do
+    local FULL_SIZE = main.Size
+    local MIN_SIZE = UDim2.fromOffset(270, 30)
+    local minimized = false
+
+    local minBtn = Instance.new("TextButton")
+    minBtn.Size = UDim2.fromOffset(24, 22)
+    minBtn.Position = UDim2.new(1, -28, 0, 4)
+    minBtn.BackgroundColor3 = BG
+    minBtn.BorderSizePixel = 0
+    minBtn.Text = "-"
+    minBtn.TextColor3 = TEXT
+    minBtn.Font = Enum.Font.GothamBold
+    minBtn.TextSize = 16
+    minBtn.Parent = titleBar
+    Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0, 5)
+
+    track(minBtn.MouseButton1Click:Connect(function()
+        minimized = not minimized
+        list.Visible = not minimized
+        main.Size = minimized and MIN_SIZE or FULL_SIZE
+        minBtn.Text = minimized and "+" or "-"
+    end))
+end
 
 -- Dragging
 do
