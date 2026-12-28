@@ -443,6 +443,7 @@ list.CanvasSize = UDim2.new()
 list.AutomaticCanvasSize = Enum.AutomaticSize.Y
 list.Parent = main
 local layout = Instance.new("UIListLayout", list)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
 layout.Padding = UDim.new(0, 4)
 layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 Instance.new("UIPadding", list).PaddingTop = UDim.new(0, 2)
