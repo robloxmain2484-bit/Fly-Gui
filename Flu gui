@@ -454,14 +454,16 @@ do
     local minimized = false
 
     local minBtn = Instance.new("TextButton")
-    minBtn.Size = UDim2.fromOffset(24, 22)
-    minBtn.Position = UDim2.new(1, -28, 0, 4)
-    minBtn.BackgroundColor3 = BG
+    minBtn.Size = UDim2.fromOffset(28, 22)
+    minBtn.Position = UDim2.new(1, -34, 0, 4)
+    minBtn.AnchorPoint = Vector2.new(0, 0)
+    minBtn.BackgroundColor3 = ACCENT
     minBtn.BorderSizePixel = 0
-    minBtn.Text = "-"
-    minBtn.TextColor3 = TEXT
+    minBtn.Text = "_"
+    minBtn.TextColor3 = Color3.new(1, 1, 1)
     minBtn.Font = Enum.Font.GothamBold
-    minBtn.TextSize = 16
+    minBtn.TextSize = 18
+    minBtn.ZIndex = 10
     minBtn.Parent = titleBar
     Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0, 5)
 
@@ -469,7 +471,7 @@ do
         minimized = not minimized
         list.Visible = not minimized
         main.Size = minimized and MIN_SIZE or FULL_SIZE
-        minBtn.Text = minimized and "+" or "-"
+        minBtn.Text = minimized and "+" or "_"
     end))
 end
 
